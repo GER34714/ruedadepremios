@@ -124,7 +124,8 @@
       color: #00ffff;
     }
 
-    #popup {
+    /* ============ POPUPS GENERALES ============ */
+    #popup, #agePopup {
       position: fixed;
       top: 0;
       left: 0;
@@ -139,7 +140,7 @@
       box-sizing: border-box;
     }
 
-    #popupContent {
+    #popupContent, #agePopupContent {
       background: #222;
       padding: 22px;
       border-radius: 15px;
@@ -158,15 +159,51 @@
       to { transform: scale(1); opacity: 1; }
     }
 
-    #popupContent h2 {
+    #popupContent h2, #agePopupContent h2 {
       font-size: 2rem;
       margin-bottom: 10px;
       color: #00ff99;
     }
 
-    #popupContent p {
+    #popupContent p, #agePopupContent p {
       margin: 10px 0;
       font-size: 1.2rem;
+    }
+
+    /* Popup de edad */
+    #agePopupContent h2 {
+      color: #ffcc00;
+    }
+
+    #agePopupContent .age-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 22px;
+      flex-wrap: wrap;
+    }
+
+    #agePopupContent button {
+      flex: 1;
+      min-width: 120px;
+      font-size: 1.1rem;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #ageYesBtn {
+      background: linear-gradient(45deg, #00cc66, #009944);
+      color: #fff;
+      box-shadow: 0 0 15px #00cc66;
+    }
+
+    #ageNoBtn {
+      background: linear-gradient(45deg, #ff3333, #990000);
+      color: #fff;
+      box-shadow: 0 0 15px #ff3333;
     }
 
     .lead-form {
@@ -233,34 +270,7 @@
       cursor: pointer;
     }
 
-    #contactoPrincipal {
-      margin-top: 15px;
-      font-size: 1.1rem;
-      color: #00ffea;
-      text-shadow: 0 0 8px #00ffff;
-      font-weight: bold;
-    }
-
-    #btnWhatsapp {
-      margin-top: 10px;
-      background: #25D366;
-      color: #fff;
-      border: none;
-      font-size: 1.2rem;
-      padding: 10px 25px;
-      border-radius: 50px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      box-shadow: 0 0 12px #25D366;
-    }
-
-    #btnWhatsapp img {
-      width: 22px;
-      height: 22px;
-    }
-
+    /* ============ SECCIONES INFORMATIVAS ============ */
     .page-section {
       width: min(900px, calc(100% - 30px));
       margin: 35px auto;
@@ -286,7 +296,7 @@
     }
 
     #siteSections {
-      padding-bottom: 40px;
+      padding-bottom: 20px;
     }
 
     @media (max-width: 480px) {
@@ -323,17 +333,16 @@
         padding: 12px 30px;
       }
 
-      #popupContent h2 {
+      #popupContent h2, #agePopupContent h2 {
         font-size: 1.6rem;
       }
 
-      #popupContent p {
+      #popupContent p, #agePopupContent p {
         font-size: 1rem;
       }
 
       #solicitarBtn,
-      #closePopup,
-      #btnWhatsapp {
+      #closePopup {
         font-size: 1rem;
         padding: 10px 18px;
       }
@@ -342,6 +351,19 @@
 </head>
 
 <body>
+
+  <!-- ============ POPUP MAYORÍA DE EDAD ============ -->
+  <div id="agePopup">
+    <div id="agePopupContent">
+      <h2>⚠️ Aviso importante</h2>
+      <p>Para participar del sorteo y reclamar tu premio, debés ser <b>mayor de 18 años</b>.</p>
+      <p>¿Confirmás que sos mayor de edad?</p>
+      <div class="age-buttons">
+        <button id="ageYesBtn">✅ SÍ, SOY MAYOR</button>
+        <button id="ageNoBtn">❌ NO</button>
+      </div>
+    </div>
+  </div>
 
   <img id="logoPrincipal" src="" alt="Logo">
 
@@ -359,9 +381,10 @@
 
   <button id="spinButton" disabled>GIRAR</button>
 
+  <!-- ============ POPUP DE PREMIO ============ -->
   <div id="popup">
     <div id="popupContent">
-      <h2>¡GANASTE! 🎉</h2>
+      <h2 id="popupTitulo">¡GANASTE! 🎉</h2>
       <p id="premioTexto"></p>
       <p id="extraTexto"></p>
 
@@ -389,13 +412,6 @@
       </div>
 
       <button id="closePopup">Cerrar</button>
-
-      <p id="contactoPrincipal"></p>
-
-      <button id="btnWhatsapp">
-        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
-        Contactar por WhatsApp
-      </button>
     </div>
   </div>
 
@@ -420,6 +436,93 @@
       <div class="page-section-content" id="legalText"></div>
     </section>
   </div>
+
+  <!-- ============ FOOTER: DESCARGO DE RESPONSABILIDAD ============ -->
+  <footer style="
+      width: 100%;
+      padding: 25px 15px 20px 15px;
+      margin-top: 20px;
+      text-align: center;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    ">
+    <button id="toggleDescargo" style="
+        background: none;
+        border: none;
+        color: #555;
+        font-size: 0.68rem;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        cursor: pointer;
+        padding: 6px 12px;
+        font-family: inherit;
+        transition: color 0.2s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      ">
+      <span>Descargo de responsabilidad</span>
+      <span id="descargoArrow" style="
+          font-size: 0.55rem;
+          transition: transform 0.25s ease;
+          display: inline-block;
+        ">▼</span>
+    </button>
+
+    <div id="descargoContent" style="
+        max-width: 560px;
+        margin: 0 auto;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.35s ease, opacity 0.35s ease, padding 0.35s ease;
+        opacity: 0;
+        padding: 0 12px;
+        text-align: center;
+        box-sizing: border-box;
+      ">
+      <p style="
+          font-size: 0.62rem;
+          color: #4a4a4a;
+          line-height: 1.7;
+          margin: 12px 0 6px 0;
+          letter-spacing: 0.15px;
+        ">
+        El desarrollador se limita exclusivamente al diseño, desarrollo y puesta a disposición
+        de esta herramienta tecnológica.
+      </p>
+      <p style="
+          font-size: 0.62rem;
+          color: #4a4a4a;
+          line-height: 1.7;
+          margin: 6px 0;
+          letter-spacing: 0.15px;
+        ">
+        No participa en la administración, gestión u operación de las actividades realizadas
+        mediante la plataforma, ni interviene en promociones, sorteos, entrega de premios,
+        cobros, pagos o cualquier otra transacción realizada por sus usuarios.
+      </p>
+      <p style="
+          font-size: 0.62rem;
+          color: #4a4a4a;
+          line-height: 1.7;
+          margin: 6px 0;
+          letter-spacing: 0.15px;
+        ">
+        El desarrollador no recibe, administra ni interviene en dinero o fondos relacionados
+        con el uso de la herramienta, y no se responsabiliza por las acciones, acuerdos o
+        actividades realizadas por terceros mediante la misma.
+      </p>
+    </div>
+
+    <p style="
+        font-size: 0.6rem;
+        color: #333;
+        margin: 18px 0 0 0;
+        letter-spacing: 0.3px;
+      ">
+      © <span id="footerYear"></span> — Sistema de Captación de Clientes
+    </p>
+  </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -462,21 +565,67 @@
     const ctx = canvas.getContext("2d");
     const spinButton = document.getElementById("spinButton");
     const popup = document.getElementById("popup");
+    const popupTitulo = document.getElementById("popupTitulo");
     const premioTexto = document.getElementById("premioTexto");
     const extraTexto = document.getElementById("extraTexto");
     const solicitarBtn = document.getElementById("solicitarBtn");
     const closePopup = document.getElementById("closePopup");
-    const btnWhatsapp = document.getElementById("btnWhatsapp");
     const nombreLead = document.getElementById("nombreLead");
     const whatsappLead = document.getElementById("whatsappLead");
     const leadArea = document.getElementById("leadArea");
     const successArea = document.getElementById("successArea");
     const loading = document.getElementById("loading");
 
+    const agePopup = document.getElementById("agePopup");
+    const ageYesBtn = document.getElementById("ageYesBtn");
+    const ageNoBtn = document.getElementById("ageNoBtn");
+
     const sonidoGiro = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_15b88e99ff.mp3?filename=wheel-spin-1-110166.mp3");
     const sonidoDing = new Audio("https://cdn.pixabay.com/download/audio/2022/03/15/audio_5646dd24c8.mp3?filename=ding-126626.mp3");
 
+    /* ==================================================
+       DETECCIÓN DE PREMIO "SEGUIR PARTICIPANDO"
+       ================================================== */
+    function esPremioSeguirParticipando(premio) {
+      if (!premio) return false;
+      const nombre = String(premio.name || "").trim().toLowerCase();
+      const desc = String(premio.description || "").trim().toLowerCase();
+      const texto = nombre + " " + desc;
+      return /segu[ií]\s*participando|vuelve\s*a\s*intentar|volve\s*a\s*intentar|sin\s*premio|no\s*ganaste/i.test(texto);
+    }
 
+    /* ==================================================
+       POPUP DE EDAD
+       ================================================== */
+    function mostrarPopupEdad() {
+      if (sessionStorage.getItem("mayorDeEdad") === "si") {
+        return;
+      }
+      agePopup.style.display = "flex";
+    }
+
+    ageYesBtn.addEventListener("click", () => {
+      sessionStorage.setItem("mayorDeEdad", "si");
+      agePopup.style.display = "none";
+    });
+
+    ageNoBtn.addEventListener("click", () => {
+      sessionStorage.setItem("mayorDeEdad", "no");
+      agePopup.style.display = "none";
+      document.body.innerHTML = `
+        <div style="display:flex; justify-content:center; align-items:center; min-height:100vh; background:#111; color:#fff; font-family:Arial; text-align:center; padding:20px; box-sizing:border-box;">
+          <div style="max-width:500px;">
+            <h1 style="color:#ff3333; font-size:2rem;">🚫 Acceso bloqueado</h1>
+            <p style="font-size:1.2rem; margin-top:20px;">Lo sentimos, debés ser mayor de 18 años para participar.</p>
+            <p style="font-size:1rem; color:#aaa; margin-top:15px;">Gracias por tu interés.</p>
+          </div>
+        </div>
+      `;
+    });
+
+    /* ==================================================
+       CONFIGURACIÓN
+       ================================================== */
     async function cargarConfiguracion() {
       const { data, error } = await supabaseClient
         .from("site_settings")
@@ -494,7 +643,6 @@
       aplicarConfiguracion();
     }
 
-
     function aplicarConfiguracion() {
       const logo = CONFIG.logo_url || CONFIG.logo;
       if (logo) {
@@ -510,21 +658,6 @@
 
       const titulo = CONFIG.title || CONFIG.titulo || CONFIG_DEFAULT.title;
       document.getElementById("tituloPrincipal").innerText = titulo;
-
-      const telefono = CONFIG.phone || CONFIG.telefono || "";
-      const nombre = CONFIG.contact_name || CONFIG.nombreContacto || "";
-      const contacto = document.getElementById("contactoPrincipal");
-
-      if (telefono || nombre) {
-        contacto.innerText = `📞 Contacto: ${telefono}${nombre ? ` (${nombre})` : ""}`;
-      } else {
-        contacto.style.display = "none";
-      }
-
-      const numeroWhatsapp = CONFIG.whatsapp || CONFIG.whatsapp_number || "";
-      if (!numeroWhatsapp) {
-        btnWhatsapp.style.display = "none";
-      }
 
       const ogImage = CONFIG.og_image_url || CONFIG.ogImage || "";
       const og = document.querySelector('meta[property="og:image"]');
@@ -544,7 +677,6 @@
       cargarSeccion("legalSection", "legalText", CONFIG.legal_text);
     }
 
-
     function cargarSeccion(sectionId, textId, texto) {
       const section = document.getElementById(sectionId);
       const element = document.getElementById(textId);
@@ -557,7 +689,9 @@
       }
     }
 
-
+    /* ==================================================
+       ROTACIONES Y PREMIOS
+       ================================================== */
     async function cargarRotaciones() {
       const { data, error } = await supabaseClient
         .from("rotations")
@@ -589,7 +723,6 @@
       currentRotation = data[rotationIndex];
     }
 
-
     async function cargarPremios() {
       if (!currentRotation) {
         premios = [];
@@ -608,13 +741,14 @@
       premios = Array.isArray(data) ? data : [];
     }
 
-
     function obtenerNombrePremio(premio) {
       if (!premio) return "Premio";
       return String(premio.name || "Premio").trim();
     }
 
-
+    /* ==================================================
+       DIBUJO DE LA RUEDA
+       ================================================== */
     function drawWheel() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -657,7 +791,22 @@
       }
     }
 
+    function drawRotatedWheel(angle) {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+      ctx.save();
+      ctx.translate(150, 150);
+      ctx.rotate(angle * Math.PI / 180);
+      ctx.translate(-150, -150);
+
+      drawWheel();
+
+      ctx.restore();
+    }
+
+    /* ==================================================
+       TIEMPO RESTANTE
+       ================================================== */
     function getRemainingTime() {
       if (!lastSpinTime) return 0;
 
@@ -665,7 +814,9 @@
       return (24 * 60 * 60 * 1000) - diff;
     }
 
-
+    /* ==================================================
+       SELECCIÓN DE PREMIO POR PROBABILIDAD
+       ================================================== */
     function seleccionarPremio() {
       if (!premios.length) return null;
 
@@ -689,9 +840,13 @@
       return disponibles[disponibles.length - 1];
     }
 
-
+    /* ==================================================
+       POPUP DE RESULTADO
+       ================================================== */
     function showPopup(premio, countdownText = null) {
-      if (!countdownText && typeof confetti === "function") {
+      const esSeguir = premio && esPremioSeguirParticipando(premio);
+
+      if (!countdownText && !esSeguir && typeof confetti === "function") {
         confetti({
           particleCount: 200,
           spread: 80,
@@ -699,27 +854,31 @@
         });
       }
 
-      premioTexto.innerText = countdownText
-        ? countdownText
-        : `FELICIDADES 🎉 Ganaste: ${obtenerNombrePremio(premio)}`;
+      if (countdownText) {
+        popupTitulo.innerText = "⏳ Esperá un momento";
+        premioTexto.innerText = countdownText;
+        extraTexto.innerText = "";
+      } else if (esSeguir) {
+        popupTitulo.innerText = "🍀 ¡VOLVÉ A INTENTAR MAÑANA!";
+        premioTexto.innerText = "";
+        extraTexto.innerText = premio.description || "Hoy no tuviste suerte, pero podés volver a participar mañana.";
+      } else {
+        popupTitulo.innerText = "¡GANASTE! 🎉";
+        premioTexto.innerText = `FELICIDADES 🎉 Ganaste: ${obtenerNombrePremio(premio)}`;
+        extraTexto.innerText = premio.description || "¡Felicitaciones!";
+      }
 
-      extraTexto.innerText = countdownText
-        ? ""
-        : (premio.description || "¡Felicitaciones!");
+      if (esSeguir || countdownText) {
+        leadArea.style.display = "none";
+      } else {
+        leadArea.style.display = "block";
+      }
 
-      popup.style.display = "flex";
-
-      leadArea.style.display = countdownText ? "none" : "block";
       successArea.style.display = "none";
-
       nombreLead.value = "";
       whatsappLead.value = "";
 
-      btnWhatsapp.onclick = () => {
-        const numero = CONFIG.whatsapp || CONFIG.whatsapp_number;
-        if (!numero) return;
-        window.open(`https://wa.me/${numero}`, "_blank");
-      };
+      popup.style.display = "flex";
 
       solicitarBtn.onclick = async () => {
         if (!premio) return;
@@ -727,7 +886,9 @@
       };
     }
 
-
+    /* ==================================================
+       REGISTRAR LEAD
+       ================================================== */
     async function registrarLead(premio) {
       const nombre = nombreLead.value.trim();
       const whatsapp = whatsappLead.value.trim();
@@ -783,7 +944,9 @@
       }
     }
 
-
+    /* ==================================================
+       GIRAR LA RUEDA
+       ================================================== */
     function spinWheel() {
       const remaining = getRemainingTime();
 
@@ -823,34 +986,8 @@
         return;
       }
 
-      /*
-       * ==================================================
-       * CORRECCIÓN CLAVE
-       * ==================================================
-       *
-       * El indicador está ARRIBA de la rueda.
-       * En coordenadas de canvas, "arriba" = 270° (o -90°).
-       *
-       * Cada segmento i ocupa:
-       *   desde  i * segmentDeg
-       *   hasta  (i+1) * segmentDeg
-       * medido desde el eje 0° (derecha), en sentido horario.
-       *
-       * Su centro está en:
-       *   i * segmentDeg + segmentDeg / 2
-       *
-       * Para que ese centro quede debajo del indicador (270°),
-       * necesitamos:
-       *   ángulo_final_del_segmento = 270
-       *
-       * Por lo tanto:
-       *   rotación_necesaria = 270 - centerDeg
-       */
-
       const centerDeg = (indexElegido * segmentDeg) + (segmentDeg / 2);
-
       const jitter = (Math.random() - 0.5) * (segmentDeg * 0.6);
-
       const INDICATOR_DEG = 270;
 
       const desiredMod =
@@ -902,23 +1039,17 @@
       requestAnimationFrame(animate);
     }
 
-
-    function drawRotatedWheel(angle) {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-      ctx.save();
-      ctx.translate(150, 150);
-      ctx.rotate(angle * Math.PI / 180);
-      ctx.translate(-150, -150);
-
-      drawWheel();
-
-      ctx.restore();
-    }
-
-
+    /* ==================================================
+       INICIAR
+       ================================================== */
     async function iniciar() {
       try {
+        mostrarPopupEdad();
+
+        if (sessionStorage.getItem("mayorDeEdad") === "no") {
+          return;
+        }
+
         loading.innerText = "Cargando contenido...";
 
         await cargarConfiguracion();
@@ -942,7 +1073,6 @@
       }
     }
 
-
     spinButton.addEventListener("click", spinWheel);
 
     closePopup.addEventListener("click", () => {
@@ -950,6 +1080,39 @@
     });
 
     iniciar();
+
+    /* ==================================================
+       FOOTER: AÑO DINÁMICO Y DESCARGO DESPLEGABLE
+       ================================================== */
+    document.getElementById("footerYear").textContent = new Date().getFullYear();
+
+    const toggleBtn = document.getElementById("toggleDescargo");
+    const descargoContent = document.getElementById("descargoContent");
+    const descargoArrow = document.getElementById("descargoArrow");
+    let descargoAbierto = false;
+
+    toggleBtn.addEventListener("click", () => {
+      descargoAbierto = !descargoAbierto;
+
+      if (descargoAbierto) {
+        descargoContent.style.maxHeight = descargoContent.scrollHeight + "px";
+        descargoContent.style.opacity = "1";
+        descargoArrow.style.transform = "rotate(180deg)";
+        toggleBtn.style.color = "#888";
+      } else {
+        descargoContent.style.maxHeight = "0";
+        descargoContent.style.opacity = "0";
+        descargoArrow.style.transform = "rotate(0deg)";
+        toggleBtn.style.color = "#555";
+      }
+    });
+
+    toggleBtn.addEventListener("mouseenter", () => {
+      if (!descargoAbierto) toggleBtn.style.color = "#999";
+    });
+    toggleBtn.addEventListener("mouseleave", () => {
+      if (!descargoAbierto) toggleBtn.style.color = "#555";
+    });
 
   </script>
 
